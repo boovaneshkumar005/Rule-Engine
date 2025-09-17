@@ -1,0 +1,23 @@
+rule FossilCoupon "Apply ₹1000 discount for Fossil watch with FOSSIL10 coupon" salience 10 {
+    when
+        Order.ItemName == "Fossil Watch" && Order.CouponCode == "FOSSIL10"
+    then
+        Order.Discount += 1000;
+        Retract("FossilCoupon");
+}
+
+rule HDFCCardOffer "10% off for HDFC card payments above ₹2000" salience 9 {
+    when
+        Order.PaymentMethod == "HDFC" && Order.Price > 2000
+    then
+        Order.Discount += Order.Price * 0.10;
+        Retract("HDFCCardOffer");
+}
+
+rule FestivalOffer "Flat ₹500 festival discount" salience 8 {
+    when
+        Order.IsFestival == true
+    then
+        Order.Discount += 500;
+        Retract("FestivalOffer");
+}
